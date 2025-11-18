@@ -27,19 +27,22 @@
     /* stylelint-enable */
     background:
       linear-gradient(
-        180deg,
-        rgba(var(--v-theme-background), 70%) 44%,
-        rgba(var(--v-theme-background), 43%) 73%,
-        rgba(var(--v-theme-background), 0%)
+          180deg,
+          rgba(var(--v-theme-background), 70%) 44%,
+          rgba(var(--v-theme-background), 43%) 73%,
+          rgba(var(--v-theme-background), 0%)
       );
     background-repeat: repeat;
-    block-size: calc(variables.$layout-vertical-nav-navbar-height + variables.$vertical-nav-floating-navbar-top + 0.5rem);
+    // FIX: Use interpolation for SASS variables inside calc()
+    block-size: calc(#{variables.$layout-vertical-nav-navbar-height} + #{variables.$vertical-nav-floating-navbar-top} + 0.5rem);
     content: "";
     inset-block-start: -(variables.$vertical-nav-floating-navbar-top);
     inset-inline: 0 0;
     /* stylelint-disable property-no-vendor-prefix */
-    -webkit-mask: linear-gradient(black, black 18%, transparent 100%);
-    mask: linear-gradient(black, black 18%, transparent 100%);
+    // FIX: Use the specific `mask-image` property instead of the `mask` shorthand
+    //-webkit-mask-image: linear-gradient(black, black 18%, transparent 100%);
+    -webkit-mask-image: -webkit-linear-gradient(black, black 18%, transparent 100%);
+    mask-image: linear-gradient(black, black 18%, transparent 100%);
     /* stylelint-enable */
   }
 }

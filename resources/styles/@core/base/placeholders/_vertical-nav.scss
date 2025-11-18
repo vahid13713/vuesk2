@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "@core-scss/base/mixins";
 @use "@configured-variables" as variables;
 @use "vuetify/lib/styles/tools/states" as vuetifyStates;
@@ -41,10 +42,14 @@
     ℹ️ `margin-inline` will be (normal icon font-size - small icon font-size) / 2
     (1.5rem - 0.9rem) / 2 => 0.6rem / 2 => 0.3rem
   */
-  $vertical-nav-items-nested-icon-margin-inline: calc((variables.$vertical-nav-items-icon-size - variables.$vertical-nav-items-nested-icon-size) / 2);
+  // FIX: Perform the calculation in SASS using sass:math.
+  // This makes the variable a number, not a string containing "calc()".
+  $vertical-nav-items-nested-icon-margin-inline: math.div(variables.$vertical-nav-items-icon-size - variables.$vertical-nav-items-nested-icon-size, 2);
 
   font-size: variables.$vertical-nav-items-nested-icon-size;
-  margin-inline: $vertical-nav-items-nested-icon-margin-inline $vertical-nav-items-nested-icon-margin-inline + variables.$vertical-nav-items-icon-margin-inline-end;
+
+  // FIX: Now that the variable is a number, SASS can perform addition on it without error.
+  margin-inline: $vertical-nav-items-nested-icon-margin-inline ($vertical-nav-items-nested-icon-margin-inline + variables.$vertical-nav-items-icon-margin-inline-end);
 }
 
 %vertical-nav-items-icon-after-2nd-level {
